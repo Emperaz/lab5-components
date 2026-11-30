@@ -1,0 +1,302 @@
+/* Базовые переменные и темы */
+:root {
+    --bg-main: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #1c1e21;
+    --border-color: #dcdfe3;
+    --primary-color: #1877f2;
+    --primary-hover: #166fe5;
+    --secondary-color: #e4e6eb;
+    --secondary-text: #050505;
+    --danger-color: #fa383e;
+    --success-color: #31a24c;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-dark {
+    --bg-main: #18191a;
+    --card-bg: #242526;
+    --text-color: #e4e6eb;
+    --border-color: #393a3b;
+    --primary-color: #2d88ff;
+    --primary-hover: #3b91ff;
+    --secondary-color: #3a3b3c;
+    --secondary-text: #e4e6eb;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-color);
+    padding: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+/* Кнопки */
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary-color); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--secondary-color); color: var(--secondary-text); }
+.btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); }
+.w-100 { width: 100%; }
+.mt-15 { margin-top: 15px; }
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* 1. Счётчик */
+.counter-display {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+    color: var(--primary-color);
+}
+
+/* 15. Пароль */
+.password-wrapper {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+.password-wrapper input {
+    width: 100%;
+    padding: 10px 40px 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-main);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+.btn-icon {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* 13. Прогресс-бар */
+.progress-container {
+    background: var(--secondary-color);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 24px;
+    margin: 15px 0;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), #42b72a);
+    color: white;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 24px;
+    font-weight: bold;
+    transition: width 0.3s ease;
+}
+
+/* 4. Калькулятор */
+.calculator {
+    max-width: 260px;
+    margin: 0 auto;
+}
+.calc-display {
+    width: 100%;
+    height: 48px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-align: right;
+    padding: 10px;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+.calc-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.btn-calc {
+    padding: 12px 0;
+    font-size: 1.1rem;
+    background: var(--secondary-color);
+    color: var(--secondary-text);
+}
+.btn-equals {
+    grid-row: span 2;
+    background: var(--primary-color);
+    color: #fff;
+    height: 100%;
+}
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* 9. Валидация (Усложненное задание 4: чистый HTML/CSS) */
+.form-control {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.form-control label {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+.form-control input {
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-main);
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s;
+}
+.error-msg {
+    display: none;
+    color: var(--danger-color);
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+/* Чистая CSS-проверка: если поле непустое и невалидное */
+.form-control input:not(:placeholder-shown):invalid {
+    border-color: var(--danger-color);
+}
+.form-control input:not(:placeholder-shown):invalid + .error-msg {
+    display: block;
+}
+.form-control input:not(:placeholder-shown):valid {
+    border-color: var(--success-color);
+}
+.alert-success {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(49, 162, 76, 0.15);
+    color: var(--success-color);
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* 6. Модальное окно (Усложненное задание 2: Drag & Resize) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-overlay[hidden] {
+    display: none !important;
+}
+.modal-window {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 420px;
+    min-width: 280px;
+    min-height: 220px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    position: absolute; /* Для свободного перемещения */
+    resize: both;        /* Нативный ресайзинг в CSS */
+    overflow: auto;
+}
+.modal-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move; /* Курсор перетаскивания */
+    user-select: none;
+}
+.modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+.modal-body {
+    padding: 20px;
+    flex: 1;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+.modal-footer {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+}
+/* Выравнивание сетки на широких мониторах (3 колонки) */
+@media (min-width: 1024px) {
+    /* Растягиваем 6-й компонент (модальное окно) на 2 колонки, чтобы сетка стала ровной 3х3 */
+    #comp-modal-trigger {
+        grid-column: span 2;
+    }
+}

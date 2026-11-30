@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №5 — Вариант 1</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-light">
+
+<header class="app-header">
+    <h1>Лабораторная работа №5</h1>
+    <p>Основы JavaScript и проектирования компонентов (Вариант 1)</p>
+</header>
+
+<main class="dashboard-grid">
+
+    <!-- КОМПОНЕНТ 1: Счётчик кликов -->
+    <section class="card" id="comp-counter">
+        <h2>1. Счётчик кликов</h2>
+        <div class="counter-display" id="counter-value">0</div>
+        <div class="btn-group">
+            <button id="counter-dec" class="btn btn-secondary">-1</button>
+            <button id="counter-reset" class="btn btn-outline">Сброс</button>
+            <button id="counter-inc" class="btn btn-primary">+1</button>
+        </div>
+    </section>
+
+    <!-- КОМПОНЕНТ 2: Переключатель темы -->
+    <section class="card" id="comp-theme">
+        <h2>2. Переключатель темы</h2>
+        <p>Текущая тема: <strong id="theme-status">Светлая</strong></p>
+        <div style="margin-top: 20px;">
+            <button id="theme-toggle-btn" class="btn btn-primary w-100">Переключить тему</button>
+        </div>
+    </section>
+
+    <!-- КОМПОНЕНТ 4: Калькулятор -->
+    <section class="card" id="comp-calculator">
+        <h2>4. Калькулятор</h2>
+        <div class="calculator">
+            <input type="text" id="calc-screen" class="calc-display" readonly value="0">
+            <div class="calc-keys">
+                <button class="btn btn-calc" data-act="clear">C</button>
+                <button class="btn btn-calc" data-act="del">←</button>
+                <button class="btn btn-calc" data-act="op" data-val="/">/</button>
+                <button class="btn btn-calc" data-act="op" data-val="*">×</button>
+
+                <button class="btn btn-calc" data-act="num" data-val="7">7</button>
+                <button class="btn btn-calc" data-act="num" data-val="8">8</button>
+                <button class="btn btn-calc" data-act="num" data-val="9">9</button>
+                <button class="btn btn-calc" data-act="op" data-val="-">-</button>
+
+                <button class="btn btn-calc" data-act="num" data-val="4">4</button>
+                <button class="btn btn-calc" data-act="num" data-val="5">5</button>
+                <button class="btn btn-calc" data-act="num" data-val="6">6</button>
+                <button class="btn btn-calc" data-act="op" data-val="+">+</button>
+
+                <button class="btn btn-calc" data-act="num" data-val="1">1</button>
+                <button class="btn btn-calc" data-act="num" data-val="2">2</button>
+                <button class="btn btn-calc" data-act="num" data-val="3">3</button>
+                <button class="btn btn-calc btn-equals" data-act="eq">=</button>
+
+                <button class="btn btn-calc btn-zero" data-act="num" data-val="0">0</button>
+                <button class="btn btn-calc" data-act="num" data-val=".">.</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОМПОНЕНТ 6: Модальное окно (Drag & Resize) -->
+    <section class="card" id="comp-modal-trigger">
+        <h2>6. Модальное окно (Drag & Resize)</h2>
+        <p>Окно можно свободно перетаскивать за заголовок мышью и растягивать за правый нижний угол.</p>
+        <div style="margin-top: 20px;">
+            <button id="open-modal-btn" class="btn btn-primary w-100">Открыть модальное окно</button>
+        </div>
+    </section>
+
+    <!-- КОМПОНЕНТ 9: Форма с валидацией -->
+    <section class="card" id="comp-validation">
+        <h2>9. Форма с валидацией</h2>
+        <p class="subtitle">Валидация выполнена средствами чистого HTML5 и CSS3</p>
+        <form id="feedback-form" novalidate>
+            <div class="form-control">
+                <label for="user-name">Имя (от 3 букв):</label>
+                <input type="text" id="user-name" name="name" required minlength="3" pattern="^[A-Za-zА-Яа-яЁё\s]+$" placeholder=" ">
+                <span class="error-msg">Имя должно содержать минимум 3 буквы (без спецсимволов).</span>
+            </div>
+
+            <div class="form-control">
+                <label for="user-email">Email:</label>
+                <input type="email" id="user-email" name="email" required placeholder=" ">
+                <span class="error-msg">Введите корректный адрес электронной почты.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Отправить</button>
+            <div id="form-success" class="alert-success" hidden>Форма успешно проверена и отправлена!</div>
+        </form>
+    </section>
+
+    <!-- КОМПОНЕНТ 13: Прогресс-бар -->
+    <section class="card" id="comp-progress">
+        <h2>13. Прогресс-бар</h2>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-fill" style="width: 25%;">25%</div>
+        </div>
+        <div class="btn-group mt-15">
+            <button id="prog-dec" class="btn btn-secondary">-10%</button>
+            <button id="prog-auto" class="btn btn-primary">Автозапуск</button>
+            <button id="prog-inc" class="btn btn-secondary">+10%</button>
+        </div>
+    </section>
+
+    <!-- КОМПОНЕНТ 15: Показать/Скрыть пароль -->
+    <section class="card" id="comp-password">
+        <h2>15. Показать / Скрыть пароль</h2>
+        <p class="subtitle">Переключение типа поля (password ↔ text)</p>
+        <div class="password-wrapper">
+            <input type="password" id="password-field" placeholder="Введите секретный пароль" autocomplete="off">
+            <button type="button" id="toggle-password-btn" class="btn-icon" title="Показать/скрыть">👁️</button>
+        </div>
+    </section>
+
+</main>
+
+<!-- Само модальное окно -->
+<div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal-window" id="draggable-modal" role="dialog" aria-modal="true">
+        <div class="modal-header" id="modal-drag-handle">
+            <span class="modal-title">Перетаскиваемое окно</span>
+            <button type="button" class="modal-close" id="close-modal-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Захватите синюю плашку заголовка мышью, чтобы свободно <strong>перемещать</strong> окно по экрану.</p>
+            <p>Потяните за правый нижний угол (маркер resize), чтобы <strong>изменить размер</strong> окна.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="modal-ok-btn">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
